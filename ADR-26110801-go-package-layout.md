@@ -44,14 +44,18 @@ application/
 │   │   ├── resolve.go             # резолв argv + профиль
 │   │   ├── profile/
 │   │   │   └── profile.go         # команда profile и её flow
-│   │   └── report/
-│   │       └── report.go          # команда report и её flow
+│   │   ├── report/
+│   │   │   └── report.go          # команда report и её flow
+│   │   └── skill/
+│   │       └── skill.go           # команда skill и её flow
 │   ├── profilestore/
 │   │   ├── store.go               # чтение/запись каталога профилей (viper)
 │   │   ├── model.go               # YAML-модель профиля
 │   │   └── validate.go            # ошибки настроек при загрузке
 │   ├── report/
 │   │   └── builder.go             # RepositoriesReportBuilder
+│   ├── agentskill/
+│   │   └── write.go               # AgentReadiness: запись файлов навыка
 │   ├── diag/
 │   │   ├── logging/
 │   │   │   └── logging.go         # Logger: slog, NDJSON-файл, TSV-stderr
@@ -96,8 +100,10 @@ application/
 | Bootstrap | `internal/bootstrap` |
 | Invocation | `internal/cli` (`root.go`, `resolve.go`) |
 | Profile command, Report command | `internal/cli/profile`, `internal/cli/report` |
+| Skill command | `internal/cli/skill` |
 | ProfileStore | `internal/profilestore` |
 | RepositoriesReportBuilder | `internal/report` |
+| AgentReadiness | `internal/agentskill` |
 | Logger | `internal/diag/logging` |
 | ConsoleUI | `internal/diag/console` |
 | RetryingQueue | `internal/retrying` |
